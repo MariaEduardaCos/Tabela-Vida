@@ -20,7 +20,7 @@ export class DatabaseConnection {
       host: process.env.PGHOST || 'localhost',
       port: Number(process.env.PGPORT || 5432),
       user: process.env.PGUSER || 'postgres',
-      password: process.env.PGPASSWORD || 'postgres',
+      password: process.env.PGPASSWORD,
       database,
       max: 20,
       idleTimeoutMillis: 30000,
@@ -77,13 +77,9 @@ export class DatabaseConnection {
   }
 
   public async seedDefaultScript(): Promise<void> {
-    const candidates = [
-      path.resolve(__dirname, '../../database/script.sql'),
-      path.resolve(__dirname, '../../../script.sql'),
-    ];
-    const scriptPath = candidates.find((p) => fs.existsSync(p));
-    if (!scriptPath) {
-      throw new Error('Arquivo script.sql não encontrado.');
+    const scriptPath = path.resolve(__dirname, '../../database/script.sql');
+    if (!fs.existsSync(scriptPath)) {
+      throw new Error('Arquivo backend/database/script.sql não encontrado.');
     }
     await this.executeSqlScript(scriptPath);
   }
