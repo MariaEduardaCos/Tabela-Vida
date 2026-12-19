@@ -59,7 +59,7 @@ O modelo relacional contém usuários, áreas experimentais, culturas, pragas, c
 | Frontend | Angular 18, TypeScript, RxJS, Signals, SCSS, Leaflet |
 | Backend | NestJS 11, Node.js, TypeScript, Express |
 | Banco de dados | PostgreSQL 14+ |
-| Qualidade | TypeScript strict, builds separados e GitHub Actions |
+| Qualidade | TypeScript strict e builds separados |
 | Mapas | Leaflet, OpenStreetMap e Esri World Imagery |
 
 ## Como executar localmente
@@ -167,7 +167,7 @@ O endpoint de seed não possui autenticação no estado atual e não deve ser ex
 
 ## Verificações automatizadas
 
-O workflow de CI executa, em jobs separados:
+As verificações recomendadas, em etapas separadas, são:
 
 ```bash
 # backend
